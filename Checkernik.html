@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIK Checker Indonesia</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background: #218838; }
+        .result { margin-top: 20px; padding: 10px; border-radius: 5px; }
+        .valid { background: #d4edda; color: #155724; }
+        .invalid { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NIK Checker Indonesia</h1>
+        <p>Masukkan NIK (16 digit) untuk diperiksa:</p>
+        <input type="text" id="nikInput" placeholder="Contoh: 1234567890123456" maxlength="16">
+        <button onclick="checkNIK()">Periksa</button>
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        function checkNIK() {
+            const nik = document.getElementById('nikInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            
+            if (!nik || nik.length !== 16 || !/^\d{16}$/.test(nik)) {
+                resultDiv.innerHTML = 'NIK harus berupa 16 digit angka!';
+                resultDiv.className = 'result invalid';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            let reasons = [];
+
+            // Ekstrak bagian NIK
+            const provinceCode = nik.substring(0, 2);
+            const regencyCode = nik.substring(2, 4);
+            const districtCode = nik.substring(4, 6);
+            const birthDate = nik.substring(6, 12); // DDMMYY
+            const uniqueCode = nik.substring(12, 14);
+            const checkDigit = nik.substring
